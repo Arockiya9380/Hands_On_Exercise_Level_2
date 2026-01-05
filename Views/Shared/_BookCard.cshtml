@@ -1,0 +1,91 @@
+@model Level_2___Intermediate_Integration.Models.Book
+
+<div class="card book-card mb-3 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <h6 class="card-subtitle mb-2 text-muted">by @Model.Author</h6>
+        
+        <div class="book-details mt-3">
+            <p class="mb-1">
+                <strong>ISBN:</strong> @Model.ISBN
+            </p>
+            <p class="mb-1">
+                <strong>Published:</strong> @Model.PublicationYear
+            </p>
+            <p class="mb-1">
+                <span class="badge bg-primary">@Model.Genre</span>
+            </p>
+        </div>
+        
+        <div class="mt-3">
+            <a href="/library/books/details/@Model.Id" class="btn btn-sm btn-primary">
+                <i class="bi bi-eye"></i> View Details
+            </a>
+            <a href="/library/books/edit/@Model.Id" class="btn btn-sm btn-warning">
+                <i class="bi bi-pencil"></i> Edit
+            </a>
+            <a href="/library/books/delete/@Model.Id" class="btn btn-sm btn-danger">
+                <i class="bi bi-trash"></i> Delete
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .book-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+    
+    .book-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3) !important;
+    }
+
+    .book-card .card-title {
+        color: #2c3e50;
+        font-weight: 700;
+        font-size: 1.3rem;
+    }
+
+    .book-card .card-subtitle {
+        color: #7b68ee;
+        font-weight: 500;
+    }
+    
+    .book-details {
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .book-card .badge {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+
+    .book-card .btn-sm {
+        border-radius: 8px;
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        transition: all 0.3s ease;
+    }
+
+    .book-card .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+    }
+
+    .book-card .btn-warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border: none;
+        color: white;
+    }
+
+    .book-card .btn-danger {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        border: none;
+    }
+</style>

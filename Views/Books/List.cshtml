@@ -1,0 +1,149 @@
+@model IEnumerable<Level_2___Intermediate_Integration.Models.Book>
+
+@{
+    ViewData["Title"] = "Book Library";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-4">📚 Book Library</h1>
+            <p class="lead">Browse and manage your book collection</p>
+        </div>
+    </div>
+
+    @* Display TempData success message *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col">
+            <a href="/library/books/create" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Add New Book
+            </a>
+        </div>
+    </div>
+
+    @* Search and Filter Form *@
+    <div class="card mb-4 search-card">
+        <div class="card-body">
+            <h5 class="card-title">Search & Filter</h5>
+            <form method="get" action="/library/books/list">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="searchTerm" class="form-label">Search by Title or Author</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="searchTerm" 
+                               name="searchTerm" 
+                               value="@ViewBag.SearchTerm"
+                               placeholder="Enter search term...">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="genreFilter" class="form-label">Filter by Genre</label>
+                        <select class="form-select" id="genreFilter" name="genreFilter">
+                            <option value="">All Genres</option>
+                            @if (ViewBag.Genres != null)
+                            {
+                                foreach (var genre in ViewBag.Genres)
+                                {
+                                    <option value="@genre" selected="@(genre == ViewBag.GenreFilter)">@genre</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+            @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string) || !string.IsNullOrEmpty(ViewBag.GenreFilter as string))
+            {
+                <div class="mt-2">
+                    <a href="/library/books/list" class="btn btn-sm btn-secondary">
+                        <i class="bi bi-x-circle"></i> Clear Filters
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Books Display *@
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            <div class="col-12 mb-3">
+                <p class="text-muted">Showing @Model.Count() book(s)</p>
+            </div>
+            
+            @foreach (var book in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    @* Using the partial view for each book *@
+                    @await Html.PartialAsync("_BookCard", book)
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> No books found matching your criteria.
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss success alert after 5 seconds
+        setTimeout(function() {
+            var alert = document.querySelector('.alert-success');
+            if (alert) {
+                var bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }
+        }, 5000);
+    </script>
+}
+
+<style>
+    .search-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border: none;
+        border-radius: 15px;
+    }
+
+    .search-card .card-title {
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    h1.display-4 {
+        animation: fadeInDown 0.8s ease;
+    }
+
+    @@keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .lead {
+        color: #7b68ee;
+        font-weight: 500;
+    }
+</style>

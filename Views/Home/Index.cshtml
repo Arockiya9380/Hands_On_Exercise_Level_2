@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-3">📚 Welcome to Library MVC</h1>
+            <p class="lead mt-4">
+                Manage your book collection with ease using this ASP.NET Core MVC application.
+            </p>
+            
+            <div class="mt-5">
+                <a href="/library/books/list" class="btn btn-primary btn-lg me-3">
+                    <i class="bi bi-book"></i> Browse Books
+                </a>
+                <a href="/library/books/create" class="btn btn-success btn-lg">
+                    <i class="bi bi-plus-circle"></i> Add New Book
+                </a>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-search display-4 text-primary"></i>
+                            <h5 class="card-title mt-3">Search & Filter</h5>
+                            <p class="card-text">Find books by title, author, or genre with powerful search capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-pencil-square display-4 text-success"></i>
+                            <h5 class="card-title mt-3">Easy Management</h5>
+                            <p class="card-text">Add, edit, and delete books with a clean and intuitive interface.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-code-square display-4 text-warning"></i>
+                            <h5 class="card-title mt-3">RESTful API</h5>
+                            <p class="card-text">Access book data programmatically through JSON API endpoints.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-5">
+                <h5><i class="bi bi-lightbulb"></i> Try the API Endpoints</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><strong>Search Books:</strong> <code>GET /library/books/api/search?searchTerm=gatsby</code></li>
+                    <li><strong>Get Book Details:</strong> <code>GET /library/books/api/details/1</code></li>
+                    <li><strong>Library Stats:</strong> <code>GET /Library/Statistics</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .display-3 {
+        animation: fadeInScale 1s ease;
+    }
+
+    @@keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .card.shadow-sm {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+    }
+
+    .card.shadow-sm:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3) !important;
+    }
+
+    .card.shadow-sm .bi {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+        border: none;
+        color: #2c3e50;
+    }
+
+    .btn-lg {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+</style>
